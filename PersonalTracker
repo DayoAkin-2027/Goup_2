@@ -7,116 +7,87 @@ import BudgetFunctions
 
 # Display the main menu
 def display_menu():
-print()
-print("==============================")
-print(" PERSONAL BUDGET TRACKER")
-print("==============================")
-print("1. Add Income")
-print("2. Add Expense")
-print("3. Display Transactions")
-print("4. Set Budget")
-print("5. Check Budgets")
-print("6. Spending Analysis")
-print("7. Monthly Summary")
-print("8. View Totals and Balance")
-print("9. Exit")
+    print()
+    print("==============================")
+    print(" PERSONAL BUDGET TRACKER")
+    print("==============================")
+    print("1. Add Income")
+    print("2. Add Expense")
+    print("3. Display Transactions")
+    print("4. Set Budget")
+    print("5. Check Budgets")
+    print("6. Spending Analysis")
+    print("7. Monthly Summary")
+    print("8. View Totals and Balance")
+    print("9. Exit")
 
 
 # Main program
 def main():
 
-# Create empty lists
-income_amounts = []
-income_descriptions = []
+    # Create empty lists
+    income_amounts = []
+    income_descriptions = []
 
-expense_amounts = []
-expense_descriptions = []
-expense_categories = []
+    expense_amounts = []
+    expense_descriptions = []
+    expense_categories = []
 
-budget_categories = []
-budget_limits = []
+    budget_categories = []
+    budget_limits = []
 
-print("Welcome to the Personal Budget & Expense Tracker!")
+    print("Welcome to the Personal Budget & Expense Tracker!")
 
-# Collect initial financial information
-financial_data = BudgetFunctions.financial_setup()
+    # Collect initial financial information
+    financial_data = BudgetFunctions.financial_setup()
 
-starting_balance = financial_data[0]
-monthly_income = financial_data[1]
+    starting_balance = financial_data[0]
+    monthly_income = financial_data[1]
 
-choice = ""
+    choice = ""
 
-# Continue displaying the menu until the user exits
-while choice != "9":
+    # Continue displaying the menu until the user exits
+    while choice != "9":
 
-display_menu()
-choice = input("Enter your choice (1-9): ").strip()
+        display_menu()
+        choice = input("Enter your choice (1-9): ").strip()
 
-if choice == "1":
+        if choice == "1":
 
-BudgetFunctions.add_income(
-income_amounts, income_descriptions)
+            BudgetFunctions.add_income(
+                income_amounts, income_descriptions)
 
-elif choice == "2":
+        elif choice == "2":
 
-BudgetFunctions.add_expense(
-expense_amounts, expense_descriptions,
-expense_categories)
+            BudgetFunctions.add_expense(
+                expense_amounts, expense_descriptions,
+                expense_categories)
 
-elif choice == "3":
+        elif choice == "3":
 
-BudgetFunctions.display_transactions(
-income_amounts, income_descriptions,
-expense_amounts, expense_descriptions,
-expense_categories)
+            BudgetFunctions.display_transactions(
+                income_amounts, income_descriptions,
+                expense_amounts, expense_descriptions,
+                expense_categories)
 
-elif choice == "4":
+        elif choice == "4":
 
-BudgetFunctions.set_budget(
-budget_categories, budget_limits)
+            BudgetFunctions.set_budget(
+                budget_categories, budget_limits)
 
-elif choice == "5":
+        elif choice == "5":
 
-BudgetFunctions.budget_check(
-budget_categories, budget_limits,
-expense_amounts, expense_categories)
+            BudgetFunctions.budget_check(
+                budget_categories, budget_limits,
+                expense_amounts, expense_categories)
 
-elif choice == "6":
+        elif choice == "6":
 
-BudgetFunctions.spending_analysis(
-expense_amounts, expense_categories)
+            BudgetFunctions.spending_analysis(
+                expense_amounts, expense_categories)
 
-elif choice == "7":
+        elif choice == "7":
 
-BudgetFunctions.monthly_summary(
-starting_balance, monthly_income,
-income_amounts, expense_amounts,
-expense_categories)
-
-elif choice == "8":
-
-total_income = BudgetFunctions.calculate_total_income(
-monthly_income, income_amounts)
-
-total_expenses = BudgetFunctions.calculate_total_expenses(
-expense_amounts)
-
-balance = BudgetFunctions.calculate_balance(
-starting_balance, total_income, total_expenses)
-
-print()
-print("Total income: $", round(total_income, 2))
-print("Total expenses: $", round(total_expenses, 2))
-print("Remaining balance: $", round(balance, 2))
-
-elif choice == "9":
-
-print()
-print("Thank you for using the tracker. Goodbye!")
-
-else:
-
-print("Invalid choice. Please enter a number from 1 to 9.")
-
-
-main()
+            BudgetFunctions.monthly_summary(
+                starting_balance, monthly_income,
+                income_amounts, expense_amounts,
