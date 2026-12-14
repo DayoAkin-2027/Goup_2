@@ -1,74 +1,122 @@
 # Main.py
-# Main program for the Personal Budget & Expense Tracker.
-# Shows the menu, gets the user's choice, and calls the matching
-# function from BudgetFunctions.py.
+# Personal Budget & Expense Tracker
+# Group 02 - CIS 3260
 
-import BudgetFunctions as bf
+import BudgetFunctions
 
 
+# Display the main menu
 def display_menu():
-    """Prints the main menu."""
-    print("\n==============================")
-    print(" PERSONAL BUDGET TRACKER")
-    print("==============================")
-    print("1. Add Income")
-    print("2. Add Expense")
-    print("3. Display Transactions")
-    print("4. Set Budget")
-    print("5. Check Budgets")
-    print("6. Spending Analysis")
-    print("7. Monthly Summary")
-    print("8. View Totals and Balance")
-    print("9. Exit")
+print()
+print("==============================")
+print(" PERSONAL BUDGET TRACKER")
+print("==============================")
+print("1. Add Income")
+print("2. Add Expense")
+print("3. Display Transactions")
+print("4. Set Budget")
+print("5. Check Budgets")
+print("6. Spending Analysis")
+print("7. Monthly Summary")
+print("8. View Totals and Balance")
+print("9. Exit")
 
 
+# Main program
 def main():
-    # Lists shared by all of the functions
-    income_amounts = []
-    income_descriptions = []
-    expense_amounts = []
-    expense_descriptions = []
-    expense_categories = []
-    budget_categories = []
-    budget_limits = []
 
-    print("Welcome to the Personal Budget & Expense Tracker!")
-    starting_balance, monthly_income = bf.financial_setup()
+# Create empty lists
+income_amounts = []
+income_descriptions = []
 
-    choice = ""
-    while choice != "9":
-        display_menu()
-        choice = input("Enter your choice (1-9): ").strip()
+expense_amounts = []
+expense_descriptions = []
+expense_categories = []
 
-        if choice == "1":
-            bf.add_income(income_amounts, income_descriptions)
-        elif choice == "2":
-            bf.add_expense(expense_amounts, expense_descriptions, expense_categories)
-        elif choice == "3":
-            bf.display_transactions(income_amounts, income_descriptions,
-                                    expense_amounts, expense_descriptions,
-                                    expense_categories)
-        elif choice == "4":
-            bf.set_budget(budget_categories, budget_limits)
-        elif choice == "5":
-            bf.budget_check(budget_categories, budget_limits,
-                            expense_amounts, expense_categories)
-        elif choice == "6":
-            bf.spending_analysis(expense_amounts, expense_categories)
-        elif choice == "7":
-            bf.monthly_summary(starting_balance, monthly_income, income_amounts,
-                               expense_amounts, expense_categories)
-        elif choice == "8":
-            total_income = bf.calculate_total_income(monthly_income, income_amounts)
-            total_expenses = bf.calculate_total_expenses(expense_amounts)
-            balance = bf.calculate_balance(starting_balance, total_income, total_expenses)
-            print("\nTotal income:      $" + format(total_income, ".2f"))
-            print("Total expenses:    $" + format(total_expenses, ".2f"))
-            print("Remaining balance: $" + format(balance, ".2f"))
-        elif choice == "9":
-            print("\nThank you for using the tracker. Goodbye!")
-        else:
-            print("Invalid choice. Please enter a number from 1 to 9.")
+budget_categories = []
+budget_limits = []
+
+print("Welcome to the Personal Budget & Expense Tracker!")
+
+# Collect initial financial information
+financial_data = BudgetFunctions.financial_setup()
+
+starting_balance = financial_data[0]
+monthly_income = financial_data[1]
+
+choice = ""
+
+# Continue displaying the menu until the user exits
+while choice != "9":
+
+display_menu()
+choice = input("Enter your choice (1-9): ").strip()
+
+if choice == "1":
+
+BudgetFunctions.add_income(
+income_amounts, income_descriptions)
+
+elif choice == "2":
+
+BudgetFunctions.add_expense(
+expense_amounts, expense_descriptions,
+expense_categories)
+
+elif choice == "3":
+
+BudgetFunctions.display_transactions(
+income_amounts, income_descriptions,
+expense_amounts, expense_descriptions,
+expense_categories)
+
+elif choice == "4":
+
+BudgetFunctions.set_budget(
+budget_categories, budget_limits)
+
+elif choice == "5":
+
+BudgetFunctions.budget_check(
+budget_categories, budget_limits,
+expense_amounts, expense_categories)
+
+elif choice == "6":
+
+BudgetFunctions.spending_analysis(
+expense_amounts, expense_categories)
+
+elif choice == "7":
+
+BudgetFunctions.monthly_summary(
+starting_balance, monthly_income,
+income_amounts, expense_amounts,
+expense_categories)
+
+elif choice == "8":
+
+total_income = BudgetFunctions.calculate_total_income(
+monthly_income, income_amounts)
+
+total_expenses = BudgetFunctions.calculate_total_expenses(
+expense_amounts)
+
+balance = BudgetFunctions.calculate_balance(
+starting_balance, total_income, total_expenses)
+
+print()
+print("Total income: $", round(total_income, 2))
+print("Total expenses: $", round(total_expenses, 2))
+print("Remaining balance: $", round(balance, 2))
+
+elif choice == "9":
+
+print()
+print("Thank you for using the tracker. Goodbye!")
+
+else:
+
+print("Invalid choice. Please enter a number from 1 to 9.")
 
 
 main()
