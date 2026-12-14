@@ -1,234 +1,297 @@
-# BudgetFunctions.py
-# Function definitions for the Personal Budget & Expense Tracker.
-# These functions are imported and called from Main.py.
-#
-# Data is stored in lists that Main.py creates and passes to the functions:
-#   income_amounts, income_descriptions
-#   expense_amounts, expense_descriptions, expense_categories
-#   budget_categories, budget_limits   (matching positions go together)
+BudgetFunctions.py
+# Personal Budget & Expense Tracker
+# Group 02 - CIS 3260
 
-WARNING_PERCENT = 80   # warn the user when 80% of a budget is used
+WARNING_PERCENT = 80
 
 
+# Validate numerical input
 def get_amount(prompt):
-    """Ask for a dollar amount. Repeat until the user enters a valid
-    number that is zero or greater. Returns the amount as a float."""
-    valid = False
-    while not valid:
-            amount = float(input(prompt))
-            if amount < 0:
-                print("Amount cannot be negative. Try again.")
-            else:
-                valid = True
-        except ValueError:
-            print("Invalid input. Please enter a number.")
-    return amount
+amount = input(prompt)
+
+while not amount.replace(".", "", 1).isdigit():
+print("Invalid input. Enter a positive number or zero.")
+amount = input(prompt)
+
+return float(amount)
 
 
+# Validate text input
 def get_text(prompt):
-    """Ask for text. Repeat until the user enters something."""
-    text = input(prompt).strip()
-    while text == "":
-        print("This cannot be blank. Try again.")
-        text = input(prompt).strip()
-    return text
+text = input(prompt)
+
+while text.strip() == "":
+print("This cannot be blank. Try again.")
+text = input(prompt)
+
+return text.strip()
 
 
+# Calculate spending for each category
 def get_category_totals(expense_amounts, expense_categories):
-    """Add up spending for each category.
-    Returns two lists: the category names and the total for each one."""
-    category_names = []
-    category_totals = []
-    for i in range(len(expense_amounts)):
-        if expense_categories[i] in category_names:
-            position = category_names.index(expense_categories[i])
-            category_totals[position] = category_totals[position] + expense_amounts[i]
-        else:
-            category_names.append(expense_categories[i])
-            category_totals.append(expense_amounts[i])
-    return category_names, category_totals
+category_names = []
+category_totals = []
+
+for i in range(len(expense_amounts)):
+if expense_categories[i] in category_names:
+for j in range(len(category_names)):
+if expense_categories[i] == category_names[j]:
+category_totals[j] = category_totals[j] + expense_amounts[i]
+else:
+category_names.append(expense_categories[i])
+category_totals.append(expense_amounts[i])
+
+return [category_names, category_totals]
 
 
-# 1. Collect the starting balance and monthly income
+# 1. Financial setup
 def financial_setup():
-    """Returns the starting balance and the monthly income."""
-    print("\n--- Financial Setup ---")
-    starting_balance = get_amount("Enter your starting balance: $")
-    monthly_income = get_amount("Enter your monthly income: $")
-    print("Setup complete!")
-    return starting_balance, monthly_income
+print()
+print("--- Financial Setup ---")
+
+starting_balance = get_amount("Enter your starting balance: $")
+monthly_income = get_amount("Enter your monthly income: $")
+
+print("Setup complete!")
+
+return [starting_balance, monthly_income]
 
 
-# 2. Add extra income
+# 2. Add additional income
 def add_income(income_amounts, income_descriptions):
-    """Adds one income amount and description to the income lists."""
-    print("\n--- Add Income ---")
-    amount = get_amount("Enter income amount: $")
-    while amount == 0:
-        print("Income must be greater than 0.")
-        amount = get_amount("Enter income amount: $")
-    description = get_text("Enter a description: ")
+print()
+print("--- Add Income ---")
 
-    income_amounts.append(amount)
-    income_descriptions.append(description)
-    print("Income added.")
+amount = get_amount("Enter income amount: $")
+
+while amount == 0:
+print("Income must be greater than 0.")
+amount = get_amount("Enter income amount: $")
+
+description = get_text("Enter a description: ")
+
+income_amounts.append(amount)
+income_descriptions.append(description)
+
+print("Income added.")
 
 
 # 3. Add an expense
-def add_expense(expense_amounts, expense_descriptions, expense_categories):
-    """Adds one expense amount, description, and category to the lists."""
-    print("\n--- Add Expense ---")
-    amount = get_amount("Enter expense amount: $")
-    while amount == 0:
-        print("Expense must be greater than 0.")
-        amount = get_amount("Enter expense amount: $")
-    description = get_text("Enter a description: ")
-    category = get_text("Enter a category (Food, Rent, Transport...): ").title()
+def add_expense(expense_amounts, expense_descriptions,
+expense_categories):
 
-    expense_amounts.append(amount)
-    expense_descriptions.append(description)
-    expense_categories.append(category)
-    print("Expense added.")
+print()
+print("--- Add Expense ---")
+
+amount = get_amount("Enter expense amount: $")
+
+while amount == 0:
+print("Expense must be greater than 0.")
+amount = get_amount("Enter expense amount: $")
+
+description = get_text("Enter a description: ")
+category = get_text("Enter a category (Food, Rent, Transport): ").lower()
+
+expense_amounts.append(amount)
+expense_descriptions.append(description)
+expense_categories.append(category)
+
+print("Expense added.")
 
 
-# 4. Display all income and expenses
+# 4. Display all transactions
 def display_transactions(income_amounts, income_descriptions,
-                         expense_amounts, expense_descriptions,
-                         expense_categories):
-    """Prints every income and expense that has been recorded."""
-    print("\n--- Income ---")
-    if len(income_amounts) == 0:
-        print("No additional income recorded.")
-    else:
-        for i in range(len(income_amounts)):
-            print(i + 1, "-", income_descriptions[i], ": $", format(income_amounts[i], ".2f"))
+expense_amounts, expense_descriptions,
+expense_categories):
 
-    print("\n--- Expenses ---")
-    if len(expense_amounts) == 0:
-        print("No expenses recorded.")
-    else:
-        for i in range(len(expense_amounts)):
-            print(i + 1, "-", expense_descriptions[i], "(" + expense_categories[i] + ") : $",
-                  format(expense_amounts[i], ".2f"))
+print()
+print("--- Income ---")
+
+if len(income_amounts) == 0:
+print("No additional income recorded.")
+else:
+for i in range(len(income_amounts)):
+print(i + 1, "-", income_descriptions[i],
+": $", round(income_amounts[i], 2))
+
+print()
+print("--- Expenses ---")
+
+if len(expense_amounts) == 0:
+print("No expenses recorded.")
+else:
+for i in range(len(expense_amounts)):
+print(i + 1, "-", expense_descriptions[i],
+"(", expense_categories[i], ") : $",
+round(expense_amounts[i], 2))
 
 
-# 5. Total income
+# 5. Calculate total income
 def calculate_total_income(monthly_income, income_amounts):
-    """Returns monthly income plus all additional income."""
-    total = monthly_income
-    for amount in income_amounts:
-        total = total + amount
-    return total
+total = monthly_income
+
+for amount in income_amounts:
+total = total + amount
+
+return total
 
 
-# 6. Total expenses
+# 6. Calculate total expenses
 def calculate_total_expenses(expense_amounts):
-    """Returns the total of all expenses."""
-    total = 0
-    for amount in expense_amounts:
-        total = total + amount
-    return total
+total = 0
+
+for amount in expense_amounts:
+total = total + amount
+
+return total
 
 
-# 7. Remaining balance
-def calculate_balance(starting_balance, total_income, total_expenses):
-    """Returns starting balance + total income - total expenses."""
-    balance = starting_balance + total_income - total_expenses
-    return balance
+# 7. Calculate remaining balance
+def calculate_balance(starting_balance, total_income,
+total_expenses):
+
+balance = starting_balance + total_income - total_expenses
+
+return balance
 
 
-# 8. Set a budget limit for a category
+# 8. Set or update a category budget
 def set_budget(budget_categories, budget_limits):
-    """Adds a budget limit for a category (or updates it if it exists)."""
-    print("\n--- Set Budget ---")
-    category = get_text("Enter the category to budget: ").title()
-    limit = get_amount("Enter the spending limit: $")
-    while limit == 0:
-        print("The limit must be greater than 0.")
-        limit = get_amount("Enter the spending limit: $")
+print()
+print("--- Set Budget ---")
 
-    if category in budget_categories:
-        position = budget_categories.index(category)
-        budget_limits[position] = limit
-        print("Budget updated.")
-    else:
-        budget_categories.append(category)
-        budget_limits.append(limit)
-        print("Budget added.")
+category = get_text("Enter the category to budget: ").lower()
+limit = get_amount("Enter the spending limit: $")
 
+while limit == 0:
+print("The limit must be greater than 0.")
+limit = get_amount("Enter the spending limit: $")
 
-# 9. Compare spending to the budget limits
-def budget_check(budget_categories, budget_limits, expense_amounts, expense_categories):
-    """Tells the user if each category is OK, near its limit, or over it."""
-    print("\n--- Budget Check ---")
-    if len(budget_categories) == 0:
-        print("No budgets have been set yet.")
-    else:
-        for i in range(len(budget_categories)):
-            spent = 0
-            for j in range(len(expense_amounts)):
-                if expense_categories[j] == budget_categories[i]:
-                    spent = spent + expense_amounts[j]
+if category in budget_categories:
+for i in range(len(budget_categories)):
+if budget_categories[i] == category:
+budget_limits[i] = limit
 
-            percent_used = spent / budget_limits[i] * 100
-            print(budget_categories[i] + ": $" + format(spent, ".2f") + " of $" +
-                  format(budget_limits[i], ".2f") + " (" + format(percent_used, ".1f") + "%)")
+print("Budget updated.")
 
-            if spent > budget_limits[i]:
-                over_by = spent - budget_limits[i]
-                print("  WARNING: You are OVER budget by $" + format(over_by, ".2f") + "!")
-            elif percent_used >= WARNING_PERCENT:
-                print("  CAUTION: You are approaching your budget limit.")
-            else:
-                print("  You are within your budget.")
+else:
+budget_categories.append(category)
+budget_limits.append(limit)
+
+print("Budget added.")
 
 
-# 10. Spending percentages and highest category
+# 9. Check category budgets
+def budget_check(budget_categories, budget_limits,
+expense_amounts, expense_categories):
+
+print()
+print("--- Budget Check ---")
+
+if len(budget_categories) == 0:
+print("No budgets have been set yet.")
+
+else:
+for i in range(len(budget_categories)):
+spent = 0
+
+for j in range(len(expense_amounts)):
+if expense_categories[j] == budget_categories[i]:
+spent = spent + expense_amounts[j]
+
+percent_used = spent / budget_limits[i] * 100
+
+print(budget_categories[i], ": $", round(spent, 2),
+"of $", round(budget_limits[i], 2))
+
+print("Percentage used:", round(percent_used, 1), "%")
+
+if spent > budget_limits[i]:
+over_by = spent - budget_limits[i]
+
+print("WARNING: You are OVER budget by $",
+round(over_by, 2))
+
+elif percent_used >= WARNING_PERCENT:
+print("CAUTION: You are approaching your budget limit.")
+
+else:
+print("You are within your budget.")
+
+
+# 10. Analyze spending
 def spending_analysis(expense_amounts, expense_categories):
-    """Shows what percent of spending each category makes up
-    and which category has the highest spending."""
-    print("\n--- Spending Analysis ---")
-    total_expenses = calculate_total_expenses(expense_amounts)
+print()
+print("--- Spending Analysis ---")
 
-    if total_expenses == 0:
-        print("No expenses recorded yet.")
-    else:
-        names, totals = get_category_totals(expense_amounts, expense_categories)
+total_expenses = calculate_total_expenses(expense_amounts)
 
-        highest_position = 0
-        for i in range(len(names)):
-            percent = totals[i] / total_expenses * 100
-            print(names[i] + ": $" + format(totals[i], ".2f") + " (" + format(percent, ".1f") + "%)")
-            if totals[i] > totals[highest_position]:
-                highest_position = i
+if total_expenses == 0:
+print("No expenses recorded yet.")
 
-        print("\nHighest spending category:", names[highest_position],
-              "($" + format(totals[highest_position], ".2f") + ")")
+else:
+category_data = get_category_totals(
+expense_amounts, expense_categories)
 
+names = category_data[0]
+totals = category_data[1]
 
-# 11. Monthly summary
-def monthly_summary(starting_balance, monthly_income, income_amounts,
-                    expense_amounts, expense_categories):
-    """Displays income, expenses, balance, and spending by category."""
-    total_income = calculate_total_income(monthly_income, income_amounts)
-    total_expenses = calculate_total_expenses(expense_amounts)
-    balance = calculate_balance(starting_balance, total_income, total_expenses)
+highest_position = 0
 
-    print("\n===== MONTHLY SUMMARY =====")
-    print("Starting balance:  $" + format(starting_balance, ".2f"))
-    print("Total income:      $" + format(total_income, ".2f"))
-    print("Total expenses:    $" + format(total_expenses, ".2f"))
-    print("Remaining balance: $" + format(balance, ".2f"))
-    if balance < 0:
-        print("Note: your balance is negative!")
+for i in range(len(names)):
+percent = totals[i] / total_expenses * 100
 
-    print("\nSpending by category:")
-    if len(expense_amounts) == 0:
-        print("No expenses recorded.")
-    else:
-        names, totals = get_category_totals(expense_amounts, expense_categories)
-        for i in range(len(names)):
-            print(names[i] + ": $" + format(totals[i], ".2f"))
-    print("===========================")
+print(names[i], ": $", round(totals[i], 2),
+"(", round(percent, 1), "% )")
+
+if totals[i] > totals[highest_position]:
+highest_position = i
+
+print()
+print("Highest spending category:",
+names[highest_position])
+
+print("Amount: $", round(totals[highest_position], 2))
 
 
+# 11. Display monthly summary
+def monthly_summary(starting_balance, monthly_income,
+income_amounts, expense_amounts,
+expense_categories):
+
+total_income = calculate_total_income(
+monthly_income, income_amounts)
+
+total_expenses = calculate_total_expenses(expense_amounts)
+
+balance = calculate_balance(
+starting_balance, total_income, total_expenses)
+
+print()
+print("===== MONTHLY SUMMARY =====")
+
+print("Starting balance: $", round(starting_balance, 2))
+print("Total income: $", round(total_income, 2))
+print("Total expenses: $", round(total_expenses, 2))
+print("Remaining balance: $", round(balance, 2))
+
+if balance < 0:
+print("Note: Your balance is negative!")
+
+print()
+print("Spending by category:")
+
+if len(expense_amounts) == 0:
+print("No expenses recorded.")
+
+else:
+category_data = get_category_totals(
+expense_amounts, expense_categories)
+
+names = category_data[0]
+totals = category_data[1]
+
+for i in range(len(names)):
+print(names[i], ": $", round(totals[i], 2))
+
+print("===========================")
